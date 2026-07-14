@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="application.controller.PrincipalController">
+
+    <top>
+        <Label text="SISTEMA BÁSICO DE CITAS MÉDICAS"
+               style="-fx-font-size:20; -fx-font-weight:bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+
+    <center>
+
+        <VBox spacing="10">
+
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+
+                <Label text="Paciente:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPaciente"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+
+                <Label text="Cédula:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCedula"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+
+                <Label text="Teléfono:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+
+                <Label text="Médico:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cbMedico"
+                          prefWidth="180"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="3"/>
+
+
+                <Label text="Especialidad:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cbEspecialidad"
+                          prefWidth="180"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="3"/>
+
+
+                <Label text="Fecha:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="dpFecha"
+                            GridPane.rowIndex="2"
+                            GridPane.columnIndex="3"/>
+
+
+                <Label text="Hora:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtHora"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="3"/>
+
+
+                <Label text="Estado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstado"
+                          GridPane.rowIndex="4"
+                          GridPane.columnIndex="1"/>
+
+
+                <Label text="Motivo:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextArea fx:id="txtMotivo"
+                          prefRowCount="3"
+                          GridPane.rowIndex="5"
+                          GridPane.columnIndex="1"
+                          GridPane.columnSpan="3"/>
+
+            </GridPane>
+
+
+            <HBox spacing="10">
+
+                <Button text="Registrar"
+                        onAction="#registrar"/>
+
+                <Button text="Cancelar cita"
+                        onAction="#cancelar"/>
+
+                <Button text="Limpiar"
+                        onAction="#limpiar"/>
+
+                <Button text="Guardar"
+                        onAction="#guardar"/>
+
+                <Button text="Cargar"
+                        onAction="#cargar"/>
+
+            </HBox>
+
+
+
+            <TableView fx:id="tabla">
+
+                <columns>
+
+                    <TableColumn fx:id="colCodigo"
+                                 text="Código"/>
+
+                    <TableColumn fx:id="colPaciente"
+                                 text="Paciente"/>
+
+                    <TableColumn fx:id="colMedico"
+                                 text="Médico"/>
+
+                    <TableColumn fx:id="colEspecialidad"
+                                 text="Especialidad"/>
+
+                    <TableColumn fx:id="colFecha"
+                                 text="Fecha"/>
+
+                    <TableColumn fx:id="colHora"
+                                 text="Hora"/>
+
+                    <TableColumn fx:id="colEstado"
+                                 text="Estado"/>
+
+                </columns>
+
+            </TableView>
+
+
+        </VBox>
+
+    </center>
+
+</BorderPane>
